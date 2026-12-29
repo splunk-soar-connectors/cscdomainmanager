@@ -110,7 +110,7 @@ class CscDomainManagerConnector(BaseConnector):
             message = f"{self.get_action_identifier()} - Found!"
             return RetVal(action_result.set_status(phantom.APP_SUCCESS, message), resp_json)
 
-        if 404 == response.status_code:
+        if response.status_code == 404:
             message = f"{self.get_action_identifier()} - Not found!"
             return RetVal(action_result.set_status(phantom.APP_SUCCESS, message), None)
 
