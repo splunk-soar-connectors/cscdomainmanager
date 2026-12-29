@@ -114,9 +114,7 @@ class CscDomainManagerConnector(BaseConnector):
             message = f"{self.get_action_identifier()} - Not found!"
             return RetVal(action_result.set_status(phantom.APP_SUCCESS, message), None)
 
-        message = (
-            f"Error from server. Status Code: {response.status_code} Data from server: {response.text.replace('{', '{{').replace('}', '}}')}"
-        )
+        message = f"Error from server. Status Code: {response.status_code} Data from server: {response.text.replace('{', '{{').replace('}', '}}')}"
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -200,7 +198,9 @@ class CscDomainManagerConnector(BaseConnector):
         except Exception as error:
             message = self._get_error_message_from_exception(error)
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {message}"),
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {message}"
+                ),
                 resp_json,
             )
 
@@ -210,7 +210,9 @@ class CscDomainManagerConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         self.save_progress(f"Testing connectivity to {self._base_url}")
-        ret_val, response = self._make_rest_call("/domains", action_result, params=None, headers=self._request_headers)
+        ret_val, response = self._make_rest_call(
+            "/domains", action_result, params=None, headers=self._request_headers
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed")
@@ -247,10 +249,14 @@ class CscDomainManagerConnector(BaseConnector):
             for part, val in [("selector", selector), ("operator", operator), ("value", value)]:
                 if not val:
                     self.error_print(f"Inputs were provided but failed to specify required {part}")
-                    self.save_progress(f"Inputs were provided but failed to specify required {part}")
+                    self.save_progress(
+                        f"Inputs were provided but failed to specify required {part}"
+                    )
             return action_result.set_status(phantom.APP_ERROR)
 
-        retval, response = self._make_rest_call("/domains", action_result, params=params, headers=self._request_headers)
+        retval, response = self._make_rest_call(
+            "/domains", action_result, params=params, headers=self._request_headers
+        )
         if phantom.is_fail(retval):
             self.save_progress(f"Failed executing {self.get_action_identifier()}")
             self.error_print(response)
@@ -266,7 +272,9 @@ class CscDomainManagerConnector(BaseConnector):
         self.save_progress(f"Handling request to get domain {param.get('fqdn')}")
         fqdn = str(param["fqdn"])
         if fqdn in {".", ".."}:
-            return action_result.set_status(phantom.APP_ERROR, "Please provide a valid fully qualified domain name")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Please provide a valid fully qualified domain name"
+            )
 
         encoded_fqdn = urllib.parse.quote(fqdn, safe="")
 
@@ -332,11 +340,15 @@ class CscDomainManagerConnector(BaseConnector):
             "notes": param.get("notes", "Registered by Security Automation"),
             "notifications": {
                 "enabled": param.get("notificationsenabled", False),
-                "additionalNotificationEmails": list(param.get("additionalnotificationemails", "").split(",")),
+                "additionalNotificationEmails": list(
+                    param.get("additionalnotificationemails", "").split(",")
+                ),
             },
             "redactPublicWhois": param.get("redactpublicwhois", False),
         }
-        self.save_progress(f"Will register domain with {registration_schema} if our bearer token does not have an existing order template")
+        self.save_progress(
+            f"Will register domain with {registration_schema} if our bearer token does not have an existing order template"
+        )
 
         retval, response = self._make_rest_call(
             "/domains/registration",
