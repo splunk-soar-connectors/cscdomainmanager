@@ -7,7 +7,7 @@
     "logo": "logo_cscdomainmanager.svg",
     "logo_dark": "logo_cscdomainmanager_dark.svg",
     "product_name": "CSC Domain Manager",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) Splunk, 2023-2025 Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:46.524831Z",
     "package_name": "phantom_cscdomainmanager",
     "main_module": "cscdomainmanager_connector.py",
-    "min_phantom_version": "5.5.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "fips_compliant": false,
     "contributors": [
@@ -642,14 +642,6 @@
             {
                 "module": "urllib3",
                 "input_file": "wheels/shared/urllib3-1.26.14-py2.py3-none-any.whl"
-            }
-        ]
-    },
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "chardet",
-                "input_file": "wheels/shared/chardet-3.0.4-py2.py3-none-any.whl"
             }
         ]
     },

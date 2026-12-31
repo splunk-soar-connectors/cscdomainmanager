@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.2.4 <br>
 Product Vendor: Corporation Services Company <br>
 Product Name: CSC Domain Manager <br>
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 Connects to CSC Domain manager platform using CSC Domain manager API services
 
